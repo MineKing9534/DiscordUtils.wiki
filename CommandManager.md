@@ -351,3 +351,48 @@ public class TestCommand {
 	}
 }
 ```
+
+# Inherited
+Inherited command management is ideal when you need high extensibility. The basic concept is that your commands inherit from the `BaseCommand` class.
+Here's a basic example:
+```java
+public class MyMainClass {
+	public final DiscordUtils discordUtils;
+
+	public static void main(String[] args) {
+		new MyMainClass(args[0]);
+	}
+
+	public MyMainClass(String token) {
+		discordUtils = new DiscordUtils(this,
+			JDABuilder.createDefault(token)
+			//Further configure your JDABuilder
+		).useCommandManager(
+			new ContextCreator<>(MyContext.class, event -> new MyContext(this, event), manager -> {
+				manager.registerCommand("test", new TestCommand()); //Register command with name and instance
+			})
+		);
+	}
+}
+
+public class TestCommand extends BaseCommand<MyContext> {
+	public TestCommand() {
+		addOption(new Option(OptionType.STRING, "test", "description"));
+    }
+	
+	@Override
+	public void performCommand(MyContext context, GenericCommandInteractionEvent event) {
+		//Execute your command
+    }
+}
+```
+
+## Permissions
+Like in the [annotated examples](https://github.com/MineKingBot/DiscordUtils/wiki/CommandManager#permissions) you can specify required permissions.
+To do so in inherited commands, you can simply initialize the `permission` field in the constructor.
+
+## Subcommands
+To add subcommands, you can use the `addSubcommand` method. Just pass in the name and instance of your subcommand like when registering the root command itself.
+
+## Autocomplete
+To implement autocomplete, there is the `AutocompleteOption`. Simply create an instance of it and register it. 
