@@ -5,6 +5,7 @@ To give you access to some of your own data in each command execution, you have 
 ```java
 public class MyMainClass {
 	public final DiscordUtils discordUtils;
+	public final JDA jda;
 
 	public static void main(String[] args) {
 		new MyMainClass(args[0]);
@@ -19,6 +20,8 @@ public class MyMainClass {
 				//register commands
 			})
 		);
+		
+		jda = discordUtils.build();
 	}
 }
 

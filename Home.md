@@ -6,6 +6,7 @@ The basic setup looks like this:
 ```java
 public class MyMainClass {
 	public final DiscordUtils discordUtils;
+	public final JDA jda;
 
 	public static void main(String[] args) {
 		new MyMainClass(args[0]);
@@ -16,6 +17,8 @@ public class MyMainClass {
 			JDABuilder.createDefault(token)
 			//Further configure your JDABuilder
 		);
+		
+		jda = discordUtils.build();
 	}
 }
 ```
