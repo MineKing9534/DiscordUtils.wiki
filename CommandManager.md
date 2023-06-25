@@ -1,4 +1,3 @@
-# CommandManager
 The CommandManager modules is the main part of this library. 
 It can be used to simplify the process of application command registration and handling.
 To give you access to some of your own data in each command execution, you have to register a `ContextCreator` that will create a Context based on the InteractionEvent.
@@ -49,7 +48,7 @@ public class MyContext extends ContextBase {
 There are two ways of handling and registration of commands: Annotated and Inherited. 
 Both ways will now be explained in detail.
 
-## Annotated
+# Annotated
 Annotation-based commands are the recommended way of command handling. 
 This is because of the higher readability of the resulting code.
 Because of this, the annotation-based framework is more worked out as well.
@@ -109,7 +108,7 @@ Keep in mind tho, that when using non-required options with primitive types, you
 Their name is the parameter name as well by default, you have to make sure that you specify the `-parameters` compiler parameter when compiling tho.
 Otherwise, you have to manually give options their names by specifying the `name` annotation parameter.
 
-### Subcommands
+## Subcommands
 If you want to create sub-commands, you can simply declare nested class inside your root command class (they have to be static!). 
 All nested classed with the @ApplicationCommand annotation will automatically be treated as subcommands.
 You do not have to register them!
@@ -117,7 +116,7 @@ If you don't want to use nested classes, you can also use the `subcommands` anno
 
 When a subcommands has subcommands itself (using the same two concepts as explained above), it will automatically become a subcommands group. 
 
-### Permissions
+## Permissions
 You might want to restrict certain commands to only some users. 
 To do so, you have to declare a field of the type `CommandPermission` in your class. 
 If you don't specify any CommandPermission, the one of the parent command will be used. 
@@ -154,7 +153,7 @@ public enum MyCommandPermission implements CommandPermission {
 }
 ```
 
-### Multi-Command Classes
+## Multi-Command Classes
 You can also declare multiple commands inside a single class. 
 This class will then become a kind of context for these commands. 
 Methods with the @ApplicationCommand annotation will become commands then.
@@ -245,7 +244,7 @@ you implement your own `reply` methods.
 With proper abstraction, you can then have a context implementation that is used by discord interactions and will call their reply method and a context for your other method accesses that will, for 
 example, respond to HTTP REST API requests.
 
-### Advanced options
+## Advanced options
 You might be wondering how you can declare choices or autocomplete for options. Both can be configured using the corresponding annotation parameters. They both are of the type `String`.
 Here is a basic example:
 
