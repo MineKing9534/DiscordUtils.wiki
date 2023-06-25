@@ -130,21 +130,19 @@ public enum MyCommandPermission implements CommandPermission {
 		public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
 			//Check for moderator role
 		}
-
 	},
-    DJ() {
-	    @Override
-	    public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
-		    //Check for dj role
-	    }
-
-    },
-    ADMIN() {
-	    @Override
-	    public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
-		    return event.getMember().hasPermission(Pemrission.ADMINISTRATOR);
-	    }
-    };
+	DJ() {
+		@Override
+		public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
+			//Check for dj role
+		}
+	},
+	ADMIN() {
+		@Override
+		public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
+			return event.getMember().hasPermission(Pemrission.ADMINISTRATOR);
+		}
+	};
 
 	@Override
 	public void handleUnpermitted(CommandManager<?> manager, GenericCommandInteractionEvent event) {
@@ -201,8 +199,8 @@ public class MyMainClass {
 
 	public MyMainClass(String token) {
 		discordUtils = new DiscordUtils(this,
-				JDABuilder.createDefault(token)
-				//Further configure your JDABuilder
+			JDABuilder.createDefault(token)
+			//Further configure your JDABuilder
 		).useCommandManager(
 			new ContextCreator<>(MyContext.class, event -> new MyContext(this, event), manager -> {
 				manager.registerCommands(PlayerController.class, ctx -> {
