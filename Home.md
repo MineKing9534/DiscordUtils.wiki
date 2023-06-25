@@ -1,4 +1,4 @@
-# DiscordUtils
+# Introduction
 DiscordUtils is a library that helps you create discord bots using the API wrapper [JDA](https://github.com/discord-jda/JDA).
 It is split into multiple modules that you can enable and then start using. 
 The basic setup looks like this:
