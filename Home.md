@@ -21,7 +21,28 @@ public class MyMainClass {
 ```
 You can then start registering modules that can be used later in your code.
 
-## Documentation
+# Installation
+This project is not published in any repository directly. Instead, you can use [jitpack](https://jitpack.io).
+Example using maven:
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.MineKingBot</groupId>
+        <artifactId>DiscordUtils</artifactId>
+        <version>VERSION</version>
+    </dependency>
+</dependencies>
+```
+Replace **VERSION** with the latest commit hash.
+
+# Documentation
 Currently, only the CommandManager module has a wiki page and also javadoc is missing for a lot of classes at the moment.
 These missing documentations will be added in the future. 
 If you want to use them now, you can either look at the source code to get a rough understanding of how these features work or open a discussion on GitHub to ask the developer about your problem. 
