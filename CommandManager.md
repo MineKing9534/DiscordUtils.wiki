@@ -1,3 +1,4 @@
+# Setup
 The CommandManager modules is the main part of this library. 
 It can be used to simplify the process of application command registration and handling.
 To give you access to some of your own data in each command execution, you have to register a `ContextCreator` that will create a Context based on the InteractionEvent.
