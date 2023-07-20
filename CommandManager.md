@@ -259,9 +259,9 @@ import net.dv8tion.jda.api.events.interaction.command.CommandAutoCompleteInterac
 public class ChoiceCommand {
 	//Choices field
 	public List<Choice> myChoices = Arrays.asList(
-		"choice1",
-		"choice2",
-		"choice3"
+		new Choice("choice1"),
+		new Choice("choice2"),
+		new Choice("choice3")
 	);
 
 	@ApplicationCommandMethod
