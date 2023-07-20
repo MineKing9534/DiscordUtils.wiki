@@ -1,3 +1,4 @@
+# Setup
 The CommandManager modules is the main part of this library. 
 It can be used to simplify the process of application command registration and handling.
 To give you access to some of your own data in each command execution, you have to register a `ContextCreator` that will create a Context based on the InteractionEvent.
@@ -58,13 +59,6 @@ Because of this, the annotation-based framework is more worked out as well.
 Here is a basic "echo" example:
 
 ```java
-import de.mineking.discord.commands.annotated.ApplicationCommand;
-import de.mineking.discord.commands.annotated.ApplicationCommandMethod;
-import de.mineking.discord.commands.annotated.CommandConstructor;
-import de.mineking.discord.commands.annotated.WhenFinished;
-import de.mineking.discord.commands.annotated.option.Option;
-import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
-
 public class MyMainClass {
 	public final DiscordUtils discordUtils;
 
@@ -191,8 +185,6 @@ In the example above we just returned `this` as the instance that will be used a
 In the music bot example you would declare your commands with the @ApplicationCommand annotation in a `PlayerController` class and register them like this:
 
 ```java
-import de.mineking.discord.commands.exception.ExecutionTermination;
-
 public class MyMainClass {
 	public final DiscordUtils discordUtils;
 
@@ -250,11 +242,6 @@ You might be wondering how you can declare choices or autocomplete for options. 
 Here is a basic example:
 
 ```java
-import de.mineking.discord.commands.annotated.ApplicationCommand;
-import de.mineking.discord.commands.annotated.ApplicationCommandMethod;
-import de.mineking.discord.commands.annotated.option.Option;
-import net.dv8tion.jda.api.events.interaction.command.CommandAutoCompleteInteractionEvent;
-
 @ApplicationCommand(name = "test1")
 public class ChoiceCommand {
 	//Choices field
@@ -350,7 +337,7 @@ public class MyCustomOption {
 public class TestCommand {
 	@ApplicationCommandMethod
 	public void performCommand(@Option MyCustomOption arg) {
-        //You can then simply use this class as option parameter
+		//You can then simply use this class as option parameter
 	}
 }
 ```
@@ -381,12 +368,12 @@ public class MyMainClass {
 public class TestCommand extends BaseCommand<MyContext> {
 	public TestCommand() {
 		addOption(new Option(OptionType.STRING, "test", "description"));
-    }
+ 	}
 	
 	@Override
 	public void performCommand(MyContext context, GenericCommandInteractionEvent event) {
 		//Execute your command
-    }
+	}
 }
 ```
 
