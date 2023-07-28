@@ -115,13 +115,13 @@ When a subcommands has subcommands itself (using the same two concepts as explai
 
 ## Permissions
 You might want to restrict certain commands to only some users. 
-To do so, you have to declare a field of the type `CommandPermission` in your class. 
+To do so, you have to declare a field of the type `ICommandPermission` in your class. 
 If you don't specify any CommandPermission, the one of the parent command will be used. 
-If still no `CommandPermission` was found, everyone will be able to use this command.
+If still no `ICommandPermission` was found, everyone will be able to use this command.
 Here is an example implementation:
 
 ```java
-public enum MyCommandPermission implements CommandPermission {
+public enum CommandPermission implements ICommandPermission {
 	MODERATOR() {
 		@Override
 		public boolean isPermitted(CommandManager<?> manager, GenericInteractionCreateEvent event) {
